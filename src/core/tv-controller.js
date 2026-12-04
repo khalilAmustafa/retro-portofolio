@@ -2,7 +2,7 @@ import { CHANNELS } from './navigation.js';
 import { padChannel } from './dom.js';
 import { prefersReducedMotion } from './preferences.js';
 
-export function createTvController({ sound, onSelectChannel }) {
+export function createTvController({ sound, onSelectChannel, channels = CHANNELS }) {
   const tv = document.getElementById('tv');
   const dial = document.getElementById('channel-dial');
   const dialMarksContainer = document.getElementById('dial-marks');
@@ -64,7 +64,7 @@ export function createTvController({ sound, onSelectChannel }) {
 
   function showChannelOsd(channelIndex = activeChannelIndex, subTitle = activeSubTitle) {
     if (!powered || !channelOsd) return;
-    const ch = CHANNELS[channelIndex] || CHANNELS[0];
+    const ch = channels[channelIndex] || channels[0];
     if (channelOsdCode) channelOsdCode.textContent = `CH ${padChannel(channelIndex + 1)}`;
     if (channelOsdName) {
       channelOsdName.textContent = subTitle
@@ -84,7 +84,7 @@ export function createTvController({ sound, onSelectChannel }) {
     channelButtonsContainer.innerHTML = '';
     dialMarksContainer.innerHTML = '';
 
-    CHANNELS.forEach((ch, idx) => {
+    channels.forEach((ch, idx) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'channel-button';
@@ -96,7 +96,7 @@ export function createTvController({ sound, onSelectChannel }) {
 
       const mark = document.createElement('span');
       mark.className = 'dial-mark';
-      mark.style.setProperty('--angle', `${-135 + idx * 45}deg`);
+      mark.style.setProperty('--angle', `${-135 + idx * (270 / Math.max(1, channels.length - 1))}deg`);
       mark.textContent = String(idx + 1);
       dialMarksContainer.append(mark);
     });
@@ -110,9 +110,9 @@ export function createTvController({ sound, onSelectChannel }) {
   function syncShellState(channelIndex = activeChannelIndex, subTitle = activeSubTitle) {
     activeChannelIndex = channelIndex;
     activeSubTitle = subTitle;
-    const ch = CHANNELS[activeChannelIndex] || CHANNELS[0];
+    const ch = channels[activeChannelIndex] || channels[0];
 
-    dial.style.transform = `rotate(${-135 + activeChannelIndex * 45}deg)`;
+    dial.style.transform = `rotate(${-135 + activeChannelIndex * (270 / Math.max(1, channels.length - 1))}deg)`;
     dial.setAttribute('aria-valuenow', String(activeChannelIndex + 1));
     dial.setAttribute('aria-valuetext', ch.label);
 
@@ -324,13 +324,13 @@ export function createTvController({ sound, onSelectChannel }) {
       if (tag === 'input' || tag === 'textarea' || event.metaKey || event.ctrlKey || event.altKey) {
         return;
       }
-      if (event.key >= '1' && event.key <= '7') {
+      if (event.key >= '1' && event.key <= String(channels.length)) {
         event.preventDefault();
         onSelectChannel(Number(event.key) - 1);
       }
     });
 
-    bindKeyboardSlider(dial, () => activeChannelIndex, (val) => onSelectChannel(val), 0, CHANNELS.length - 1, 1);
+    bindKeyboardSlider(dial, () => activeChannelIndex, (val) => onSelectChannel(val), 0, channels.length - 1, 1);
     bindKeyboardSlider(
       knob,
       () => sound.getVolume(),
@@ -365,7 +365,7 @@ export function createTvController({ sound, onSelectChannel }) {
       { passive: false }
     );
 
-    bindRotaryDrag(dial, () => activeChannelIndex, (val) => onSelectChannel(val), 45);
+    bindRotaryDrag(dial, () => activeChannelIndex, (val) => onSelectChannel(val), 270 / Math.max(1, channels.length - 1));
     bindRotaryDrag(knob, () => sound.getVolume(), (val) => setVolume(val, { showOsd: true }), 2.7);
 
     setVolume(0, { showOsd: false });
