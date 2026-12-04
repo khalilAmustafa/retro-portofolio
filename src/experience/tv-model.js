@@ -110,13 +110,14 @@ export function createTvModel(spec=TV_SPEC){
  box('dial-grip',.075,.4,.085,0,0,0,m.grip,.018,grip);
  box('dial-pointer',.012,.06,.004,0,.14,.045,m.cream,.001,grip);
  grip.children.forEach(o=>o.userData.controlId='dial');
- for(let i=0;i<7;i++){
-  const a=(-135+i*45)*Math.PI/180;
+ const step=270/Math.max(1,spec.channels.length-1);
+ for(let i=0;i<spec.channels.length;i++){
+  const a=(-135+i*step)*Math.PI/180;
   label(String(i+1),cx+Math.sin(a)*96,149-Math.cos(a)*96,24,21,'#dedcc5',22);
  }
  const leds=[];
  spec.channels.forEach((id,i)=>{
-  const y=307+i*56;
+  const y=spec.channels.length===3?355+i*116:307+i*56;
   const button=pixelBox(`button-${id}`,217,46,.065,cx,y,.365,m.black,.018);controls.set(`channel-${id}`,button);
   const pos=world(1327,y);
   const ledMat=new THREE.MeshStandardMaterial({color:'#a9d074',emissive:'#9dea55',emissiveIntensity:0,roughness:.4});
@@ -125,7 +126,7 @@ export function createTvModel(spec=TV_SPEC){
   const printed=label(spec.labels[i],1435,y,159,27,'#e1ddc9',22);if(printed)printed.userData.controlId=`channel-${id}`;
  });
  for(let i=0;i<5;i++)pixelBox('speaker-slot',219,6,.025,cx,744+i*12,.32,m.dark,.008);
- label('SOUND',1362,817,75,15,'#dedcc5',17);
+ label('MUTE',1362,817,75,15,'#dedcc5',17);
  const vol=world(1362,867);const volume=disc('volume-knob',.115,.07,vol.x,vol.y,.36,m.black);controls.set('volume',volume);
  const pointer=pixelBox('volume-pointer',5,25,.012,1366,860,.41,m.grip,.004);pointer.rotation.z=-.45;
  pointer.userData.controlId='volume';
@@ -143,11 +144,11 @@ export function createTvModel(spec=TV_SPEC){
  function setSelection(index){
   if(!Number.isFinite(index))return;
   const n=Math.max(0,Math.min(spec.channels.length-1,Math.round(index)));
-  grip.rotation.z=-(-135+n*45)*Math.PI/180;
+  grip.rotation.z=-(-135+n*step)*Math.PI/180;
   leds.forEach((led,i)=>{led.material.emissiveIntensity=i===n?1.3:0;led.material.color.set(i===n?'#b2e884':'#3c5031');});
  }
  setSelection(0);
- return{root,screenAnchor,screenSurface,controls,setSelection,setScreenTexture(texture){m.screen.map=texture;m.screen.color.set(texture?'white':'#e8e6cf');m.screen.needsUpdate=true;},dispose(){
+ return{root,screenAnchor,screenSurface,controls,setSelection,setMuted(value){pointer.rotation.z=value?.85:-.45;},setScreenTexture(texture){m.screen.map=texture;m.screen.color.set(texture?'white':'#e8e6cf');m.screen.needsUpdate=true;},dispose(){
   const geometries=new Set(),extraMaterials=new Set();root.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.material)for(const mat of [].concat(o.material))if(!Object.values(m).includes(mat))extraMaterials.add(mat);});
   geometries.forEach(g=>g.dispose());extraMaterials.forEach(mat=>mat.dispose());owned.dispose();
  }};
