@@ -99,9 +99,9 @@ export function createTvModel(spec=TV_SPEC){
  const cx=1416.4;
  label('CHANNEL',cx,46,120,20,'#e1ddc9',16);
  const dc=world(cx,149);
- disc('dial-seat',.29,.055,dc.x,dc.y,.35,m.trim);
+ disc('dial-seat',.29,.055,dc.x,dc.y,.35,m.trim).userData.controlId='dial';
  const dial=disc('channel-dial',.255,.10,dc.x,dc.y,.41,m.black);controls.set('dial',dial);
- const ridges=new THREE.InstancedMesh(new THREE.BoxGeometry(.009,.035,.014),m.metal,56);ridges.name='dial-ridges';
+ const ridges=new THREE.InstancedMesh(new THREE.BoxGeometry(.009,.035,.014),m.metal,56);ridges.name='dial-ridges';ridges.userData.controlId='dial';
  const ridgeTransform=new THREE.Object3D();
  for(let i=0;i<56;i++){
   const t=i/56*Math.PI*2;ridgeTransform.position.set(dc.x+Math.sin(t)*.238,dc.y+Math.cos(t)*.238,.464);ridgeTransform.rotation.z=-t;ridgeTransform.updateMatrix();ridges.setMatrixAt(i,ridgeTransform.matrix);
@@ -148,7 +148,7 @@ export function createTvModel(spec=TV_SPEC){
   leds.forEach((led,i)=>{led.material.emissiveIntensity=i===n?1.3:0;led.material.color.set(i===n?'#b2e884':'#3c5031');});
  }
  setSelection(0);
- return{root,screenAnchor,screenSurface,controls,setSelection,setMuted(value){pointer.rotation.z=value?.85:-.45;},setScreenTexture(texture){m.screen.map=texture;m.screen.color.set(texture?'white':'#e8e6cf');m.screen.needsUpdate=true;},dispose(){
+ return{root,screenAnchor,screenSurface,controls,setSelection,setMuted(value){pointer.rotation.z=value ? .85 : -.45;},setScreenTexture(texture){m.screen.map=texture;m.screen.color.set(texture?'white':'#e8e6cf');m.screen.needsUpdate=true;},dispose(){
   const geometries=new Set(),extraMaterials=new Set();root.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.material)for(const mat of [].concat(o.material))if(!Object.values(m).includes(mat))extraMaterials.add(mat);});
   geometries.forEach(g=>g.dispose());extraMaterials.forEach(mat=>mat.dispose());owned.dispose();
  }};
