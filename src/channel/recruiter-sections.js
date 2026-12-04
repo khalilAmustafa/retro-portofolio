@@ -8,7 +8,7 @@ import { renderAtlas } from './atlas.js';
 export function renderExperience({reducedMotion}) {
  const root=document.createElement('div');
  root.className='channel-scroll recruiter-experience';
- root.innerHTML='<header class="recruiter-heading"><span>CH 02 / FIELD NOTES</span><h1>Experience.</h1><p>Software engineering, product development and an international academic journey.</p></header>';
+ root.innerHTML='<header class="recruiter-heading"><h1>Experience.</h1></header>';
  const atlas=renderAtlas({reducedMotion});
  const map=document.createElement('div');map.className='recruiter-atlas';map.append(atlas);root.append(map);
  const history=document.createElement('section');history.className='recruiter-history';
@@ -28,6 +28,6 @@ export function renderCompetitions(){
  {name:'Balak · VISION',event:'GrandTech’26 · IEEE Computer Society, Hashemite University',stamp:'2ND PLACE WINNER',kind:'award',date:'2026',copy:'Won second place with Team VISION for an Arabic-first AI mental wellness application combining private conversations and voice analysis.',href:'#projects/balak',photo:grandtechPhoto,proof:'https://lnkd.in/p/d75AZJzk'},
  {name:'Future Health Impact',event:'Future Health Impact Hackathon 2026',stamp:'TOP 10 FINALIST',kind:'finalist',date:'2026',copy:'Our team qualified among the top 10 projects out of 35 teams with a colorectal cancer early-detection concept.',proof:'https://ps.linkedin.com/company/aspujordan'}
  ];
- root.innerHTML='<header class="recruiter-heading"><span>CH 03 / COMPETITION ARCHIVE</span><h1>Competition records.</h1><p>Building under pressure, competing in teams, and turning ideas into working prototypes.</p></header><div class="competition-board">'+entries.map((a,i)=>'<article class="competition-ticket" data-kind="'+a.kind+'"><div class="ticket-top"><span>ENTRY '+String(i+1).padStart(2,'0')+'</span><span>'+e(a.date)+'</span></div>'+(a.photo?'<figure class="ticket-photo"><img loading="lazy" src="'+e(a.photo)+'" alt="'+e(a.name)+' event photograph"></figure>':'')+'<div class="ticket-stamp">'+e(a.stamp)+'</div><h2>'+e(a.name)+'</h2><div class="ticket-event">'+e(a.event)+'</div><p>'+e(a.copy)+'</p><footer><span class="ticket-barcode" aria-hidden="true"></span>'+(a.href?'<a href="'+e(a.href)+'" '+(a.external?'target="_blank" rel="noopener noreferrer"':'')+'>Project ↗</a>':'<span>Competition record</span>')+(a.proof?'<a href="'+e(a.proof)+'" target="_blank" rel="noopener noreferrer">Evidence ↗</a>':'')+'</footer></article>').join('')+'</div>';
+ root.innerHTML='<header class="recruiter-heading"><h1>Competitions.</h1></header><div class="competition-board">'+entries.map((a,i)=>'<article class="competition-ticket" data-kind="'+a.kind+'"><div class="ticket-top"><span>'+e(a.date)+'</span></div>'+(a.photo?'<figure class="ticket-photo"><img loading="lazy" src="'+e(a.photo)+'" alt="'+e(a.name)+' event photograph"></figure>':'')+'<div class="ticket-stamp">'+e(a.stamp)+'</div><h2>'+e(a.name)+'</h2><div class="ticket-event">'+e(a.event)+'</div><p>'+e(a.copy)+'</p><footer>'+(a.href?'<a href="'+e(a.href)+'" '+(a.external?'target="_blank" rel="noopener noreferrer"':'')+'>Project ↗</a>':'')+(a.proof?'<a href="'+e(a.proof)+'" target="_blank" rel="noopener noreferrer">Evidence ↗</a>':'')+'</footer></article>').join('')+'</div>';
  root.focusTarget=root.querySelector('h1');return root;
 }
