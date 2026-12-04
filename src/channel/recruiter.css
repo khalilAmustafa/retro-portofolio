@@ -75,3 +75,63 @@ body.simple-portfolio{background:#23251e;overflow:auto;height:auto;min-height:10
 .simple-portfolio .controls .channel-button{color:#e1decb;font-family:var(--font-mono)}
 .simple-portfolio .controls .power{color:#cccdb7}
 @media(max-width:760px){.simple-portfolio #tv{height:100dvh;min-height:550px;grid-template-rows:minmax(340px,1fr) auto}.simple-portfolio .screen-assembly{min-height:0}.simple-portfolio .controls{grid-template-columns:85px 1fr}.simple-portfolio .channel-buttons{grid-template-columns:1fr}.simple-portfolio .channel-button:last-child{grid-column:auto}.simple-portfolio .screen-footer{gap:5px}.simple-portfolio .simple-contact-links{font-size:8px}.simple-portfolio .footer-signal-status{display:none}.simple-portfolio .recruiter-atlas{height:auto;min-height:0}.simple-portfolio .recruiter-atlas .channel-atlas,.simple-portfolio .recruiter-atlas .journey-shell{height:auto}.simple-portfolio .recruiter-atlas .journey-layout{display:flex;flex-direction:column}.simple-portfolio .recruiter-atlas .journey-map{height:250px;flex:none}.simple-portfolio .recruiter-atlas .journey-stops{height:auto;overflow:visible;flex:none}}
+
+
+/* Screen-first proportions. Keep original CRT assets, optics and controls. */
+.simple-portfolio #tv{
+  width:100%;height:100dvh;min-height:0;max-width:none;
+  grid-template-columns:minmax(0,1fr) clamp(120px,13vw,180px);
+  grid-template-rows:minmax(0,1fr);
+  padding:7px;gap:6px;
+}
+.simple-portfolio #tv>.screen-assembly{grid-column:1;grid-row:1;min-width:0;min-height:0;height:100%}
+.simple-portfolio #tv>.controls{
+  grid-column:2;grid-row:1;display:flex;flex-direction:column;
+  min-width:0;min-height:0;width:auto;height:100%;
+  padding:12px 9px;gap:12px;overflow:auto;
+}
+.simple-portfolio .dial-face{width:clamp(65px,7.5vw,108px);margin:5px auto}
+.simple-portfolio .dial-mark{font-size:10px;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(calc(clamp(65px,7.5vw,108px) * -.47)) rotate(calc(var(--angle) * -1))}
+.simple-portfolio .channel-buttons{display:grid;grid-template-columns:1fr;gap:6px}
+.simple-portfolio .channel-button{height:40px;min-height:40px;font-size:10px;padding:0 6px;gap:5px}
+.simple-portfolio .channel-button:last-child{grid-column:auto}
+.simple-portfolio .bottom-controls{gap:6px}
+.simple-portfolio .speaker{margin-top:auto}
+.simple-portfolio .glass{inset:6% 4.8%}
+.simple-portfolio .phosphor{padding:2.3% 3.4%}
+@media(max-width:760px) and (orientation:portrait){
+  .simple-portfolio #tv{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr) 76px;
+    height:100dvh;min-height:0;padding:4px;gap:4px;border-radius:15px;
+  }
+  .simple-portfolio #tv>.screen-assembly{grid-column:1;grid-row:1;min-height:0}
+  .simple-portfolio #tv>.controls{
+    grid-column:1;grid-row:2;display:grid;
+    grid-template-columns:40px minmax(0,1fr) 27px;
+    grid-template-rows:minmax(0,1fr);
+    align-items:center;padding:5px 7px;gap:6px;overflow:hidden;
+    border-radius:6px 6px 11px 11px;
+  }
+  .simple-portfolio .channel-control{grid-column:1;grid-row:1}
+  .simple-portfolio .channel-buttons{grid-column:2;grid-row:1;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+  .simple-portfolio .channel-button{justify-content:center;height:44px;min-height:44px;padding:2px;font:600 10px/1.1 var(--channel-body);letter-spacing:0;gap:2px;white-space:normal}
+  .simple-portfolio .channel-button:last-child{grid-column:auto}
+  .simple-portfolio .channel-button>.number,.simple-portfolio .dial-marks,.simple-portfolio .dial-tip,.simple-portfolio .channel-control>.engraved,.simple-portfolio .speaker,.simple-portfolio .brand,.simple-portfolio .model,.simple-portfolio .sound-control,.simple-portfolio .power-control>.engraved{display:none}
+  .simple-portfolio .dial-face{width:40px;margin:0}
+  .simple-portfolio .bottom-controls{grid-column:3;grid-row:1;padding:0}
+  .simple-portfolio .power-control{gap:3px}
+  .simple-portfolio .power{width:25px;height:34px;min-height:34px}
+  .simple-portfolio .glass{inset:5% 5%;border-radius:10% / 5%}
+  .simple-portfolio .phosphor{padding:3.5% 3.2%}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .simple-portfolio #tv{grid-template-columns:minmax(0,1fr) 116px;grid-template-rows:minmax(0,1fr);padding:4px;gap:4px}
+  .simple-portfolio #tv>.controls{padding:6px;gap:5px}
+  .simple-portfolio .dial-face{width:58px;margin:3px auto}
+  .simple-portfolio .dial-mark{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-27px) rotate(calc(var(--angle) * -1))}
+  .simple-portfolio .channel-button{height:30px;min-height:30px;font-size:9px;padding:0 4px}
+  .simple-portfolio .speaker,.simple-portfolio .brand,.simple-portfolio .model,.simple-portfolio .dial-tip{display:none}
+  .simple-portfolio .glass{inset:5% 4%}
+  .simple-portfolio .phosphor{padding:1.7% 2.5%}
+}
