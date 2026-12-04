@@ -1,0 +1,33 @@
+
+/* Recruiter edition: preserve original CRT, carousel, and visual language. */
+.recruiter-heading{padding:16px 8px 12px;border-bottom:1px solid #91a07666}
+.recruiter-heading>span{font:10px var(--channel-mono);letter-spacing:.12em;color:var(--channel-secondary,#637750)}
+.recruiter-heading h1{font:400 clamp(32px,5vw,58px)/1 var(--channel-display);letter-spacing:-.045em;margin:9px 0;color:var(--channel-ink)}
+.recruiter-heading p{font:14px/1.5 var(--channel-body);margin:6px 0;color:var(--channel-ink);max-width:68ch}
+.recruiter-experience,.recruiter-competitions{padding:0 9px 22px;scrollbar-width:thin}
+.recruiter-atlas{height:clamp(340px,56vh,530px);min-height:340px;margin:12px 0;border-bottom:1px solid #91a07666;padding-bottom:10px}
+.recruiter-atlas .journey-map{border-radius:6px;border:1px solid #889a7340;background:radial-gradient(circle at 50% 50%,#dfe6d065,transparent 80%)}
+.recruiter-history,.recruiter-credentials{padding:12px 8px 22px}
+.recruiter-history h2,.recruiter-credentials h2{font:400 32px/1.1 var(--channel-display);letter-spacing:-.04em;margin:8px 0 20px}
+.recruiter-history article{display:grid;grid-template-columns:100px minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid #91a07655}
+.recruiter-history .recruiter-period{font:11px/1.4 var(--channel-mono);padding-top:5px}
+.recruiter-history h3{font:400 24px/1.2 var(--channel-display);margin:0 0 5px}
+.recruiter-history small,.recruiter-history summary{font:10px/1.6 var(--channel-mono)}
+.recruiter-history p,.recruiter-credentials p{font:14px/1.5 var(--channel-body);margin:9px 0}
+.recruiter-history summary{cursor:pointer;min-height:32px;padding:8px 0}
+.recruiter-project-links{display:flex;gap:16px;flex-wrap:wrap}
+.recruiter-project-links a,.recruiter-credentials a{font:11px/1.5 var(--channel-mono);text-decoration:underline;min-height:36px;display:inline-flex;align-items:center}
+.competition-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.competition-ticket{position:relative;display:flex;flex-direction:column;min-width:0;min-height:210px;padding:15px 17px 12px;background:#e8e4ce;border:1px solid #9ba587;border-left:5px solid #7e8b65;color:#35432e;box-shadow:2px 3px 0 #475b3616;overflow:hidden}
+.competition-ticket[data-kind=award]{background:#e5ddbb;border-left-color:#8f7439}
+.competition-ticket[data-kind=finalist]{background:#dce3cd;border-left-color:#647f51}
+.ticket-top{display:flex;justify-content:space-between;gap:8px;font:9px var(--channel-mono);letter-spacing:.08em;border-bottom:1px dashed #8a987a;padding-bottom:11px}
+.ticket-stamp{align-self:flex-end;border:2px solid currentColor;border-radius:3px;padding:4px 7px;transform:rotate(-4deg);font:600 10px var(--channel-mono);margin:10px 0 4px;color:#536b43}
+[data-kind=award] .ticket-stamp{color:#866a36}
+.competition-ticket h2{font:400 clamp(20px,3.4vw,34px)/1.06 var(--channel-display);letter-spacing:-.04em;margin:2px 0 6px;overflow-wrap:anywhere}
+.ticket-event{font:10px/1.4 var(--channel-mono);color:#59664b}
+.competition-ticket p{font:13px/1.45 var(--channel-body);margin:10px 0 15px;flex:1}
+.competition-ticket footer{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px dashed #8a987a;padding-top:9px;font:9px var(--channel-mono)}
+.ticket-barcode{display:block;width:54px;height:18px;background:repeating-linear-gradient(90deg,#526247 0 1px,transparent 1px 3px,#526247 3px 5px,transparent 5px 8px);opacity:.65}
+.competition-ticket footer a{min-height:32px;display:flex;align-items:center;text-decoration:underline}
+@media(max-width:650px){.recruiter-heading{padding:12px 1px}.recruiter-heading p{font-size:12px}.recruiter-experience,.recruiter-competitions{padding:0 3px 18px}.recruiter-atlas{height:520px;min-height:520px}.recruiter-history article{grid-template-columns:1fr;gap:5px}.competition-board{grid-template-columns:1fr;gap:12px}.competition-ticket{min-height:180px}.channel-nav nav{gap:6px}.channel-nav nav>a{font-size:10px;min-width:0}}
