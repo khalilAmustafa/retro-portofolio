@@ -18,7 +18,7 @@ export function createTvFrame({canvas,onLayout,onControl,onUnavailable,onState=(
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
  const scene=new THREE.Scene();scene.background=new THREE.Color('#302c29');scene.fog=new THREE.Fog('#302c29',20,39);
- const camera=new THREE.PerspectiveCamera(42,1,.1,70),tv=createTvModel({...TV_SPEC,channels:['projects','experience','competitions'],labels:['Projects','Experience','Competitions']});tv.root.position.set(0,DESK_TV.y,DESK_TV.z);scene.add(tv.root);
+ const camera=new THREE.PerspectiveCamera(42,1,.1,70),tv=createTvModel({...TV_SPEC,channels:['projects','experience','competitions'],labels:['Projects','Experience','Competitions'],portfolioControls:true});tv.root.position.set(0,DESK_TV.y,DESK_TV.z);scene.add(tv.root);
  const key=new THREE.DirectionalLight('#ffe1ab',.45);key.position.set(-4,7,7);scene.add(key);
  const fill=new THREE.DirectionalLight('#c7d6e2',.25);fill.position.set(5,4,4);scene.add(fill);
  const environment=new THREE.Scene();environment.background=new THREE.Color('#6c705c');
