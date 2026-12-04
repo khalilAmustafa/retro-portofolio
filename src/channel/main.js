@@ -1,5 +1,6 @@
 import './style.css';
 import './recruiter.css';
+import { generateCrtBarrelMap } from '../core/crt.js';
 import { renderExperience, renderCompetitions } from './recruiter-sections.js';
 import gsap from 'gsap';
 import { channelProjects,channelProjectsById,catalog } from './content.js';
@@ -12,9 +13,39 @@ import { renderAtlas } from './atlas.js';
 import { createProjectIndex } from './project-index.js';
 
 document.body.className='personal-channel';
-document.body.innerHTML=`<a class="channel-skip" href="#channel-main">Skip to content</a><canvas id="physical-crt" aria-label="The original cream and olive 3D television"></canvas><main id="channel-screen" aria-label="Khalil Mustafa’s personal channel"><header class="channel-nav"><a href="#work" class="channel-wordmark" aria-label="Khalil Mustafa, collection"><i aria-hidden="true"></i>K. MUSTAFA</a><nav aria-label="Portfolio"><a href="#work" data-nav="work">Projects</a><a href="#experience" data-nav="experience">Experience</a><a href="#competitions" data-nav="competitions">Competitions</a></nav></header><div id="channel-main" tabindex="-1"><section id="channel-collection" aria-label="Selected project collection"></section><div id="channel-pages" hidden></div></div><footer class="channel-footer"><span id="channel-context" hidden></span><a href="${catalog.contact.links.find(l=>l.id==='github').href}" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="${catalog.contact.links.find(l=>l.id==='linkedin').href}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="mailto:${catalog.contact.email.address}">Email ↗</a></footer><div class="channel-glass" aria-hidden="true"></div><div id="channel-announcement" class="channel-sr" role="status" aria-live="polite"></div></main>`;
+document.body.innerHTML=`<a class="channel-skip" href="#channel-main">Skip to content</a><canvas id="physical-crt" aria-label="The original cream and olive 3D television"></canvas><main id="channel-screen" aria-label="Khalil Mustafa’s personal channel"><div class="channel-crt-content"><header class="channel-nav"><a href="#work" class="channel-wordmark" aria-label="Khalil Mustafa, collection"><i aria-hidden="true"></i>K. MUSTAFA</a><nav aria-label="Portfolio"><a href="#work" data-nav="work">Projects</a><a href="#experience" data-nav="experience">Experience</a><a href="#competitions" data-nav="competitions">Competitions</a></nav></header><div id="channel-main" tabindex="-1"><section id="channel-collection" aria-label="Selected project collection"></section><div id="channel-pages" hidden></div></div><footer class="channel-footer"><span id="channel-context" hidden></span><a href="${catalog.contact.links.find(l=>l.id==='github').href}" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="${catalog.contact.links.find(l=>l.id==='linkedin').href}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="mailto:${catalog.contact.email.address}">Email ↗</a></footer></div><div class="channel-glass" aria-hidden="true"><div class="crt-scanlines"></div><div class="crt-phosphor-mask"></div><div class="crt-glass-curvature"></div></div><div id="channel-announcement" class="channel-sr" role="status" aria-live="polite"></div></main>`;
 document.body.insertAdjacentHTML('beforeend',`<section id="desk-view" aria-label="Khalil’s retro desk"><header><span>Khalil Mustafa</span><a href="#work" id="desk-skip">Skip to the collection ↗</a></header><div class="desk-caption"><p>A little room.<br>A few things I’ve built.</p></div><div id="desk-enter-anchor"><button id="desk-enter">Enter ↗</button></div><footer><span>Amman, Jordan</span></footer></section><button id="desk-return" hidden>↙ Desk</button>`);
 document.body.insertAdjacentHTML('beforeend',`<nav id="crt-touch-controls" aria-label="TV channel selector"><div class="crt-channel-keys"><button data-crt="channel-projects"><i aria-hidden="true"></i><span>Projects</span></button><button data-crt="channel-experience"><i aria-hidden="true"></i><span>Experience</span></button><button data-crt="channel-competitions"><i aria-hidden="true"></i><span>Competitions</span></button></div><div class="crt-speaker" aria-hidden="true"></div></nav>`);
+document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute;left:-9999px;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="crt-barrel-filter" x="-8%" y="-8%" width="116%" height="116%" filterUnits="objectBoundingBox">
+        <feImage id="fe-crt-barrel-map" result="map" href="" preserveAspectRatio="none"/>
+        <feDisplacementMap id="fe-crt-disp" in="SourceGraphic" in2="map" scale="14" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
+        <feGaussianBlur in="displaced" stdDeviation="0.18 0.04" result="softened"/>
+        <feColorMatrix in="softened" type="matrix" values="
+          1 0 0 0 0
+          0 1 0 0 0
+          0 0 1 0 0
+          0.33 0.33 0.33 0 0" result="luma"/>
+        <feComponentTransfer in="luma" result="brightPass">
+          <feFuncA type="linear" slope="0.12" intercept="-0.02"/>
+        </feComponentTransfer>
+        <feGaussianBlur in="brightPass" stdDeviation="1.5" result="bloom"/>
+        <feMerge>
+          <feMergeNode in="softened"/>
+          <feMergeNode in="bloom"/>
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>`);
+try {
+ const map=document.getElementById('fe-crt-barrel-map');
+ map.setAttribute('href',generateCrtBarrelMap());
+ const mobileCrt=matchMedia('(max-width: 760px)');
+ const resizeCrt=()=>document.getElementById('fe-crt-disp').setAttribute('scale',mobileCrt.matches?'8':'14');
+ resizeCrt();mobileCrt.addEventListener('change',resizeCrt);
+ document.body.classList.add('channel-crt-authentic');
+}catch(error){console.warn('CRT optics unavailable',error);}
 document.body.dataset.desk='wide';
 const touchControls=document.querySelector('#crt-touch-controls');
 const channelIds=['projects','experience','competitions'];
