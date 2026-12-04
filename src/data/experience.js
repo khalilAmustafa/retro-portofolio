@@ -92,20 +92,20 @@ export const experienceMilestones = [
     dateIso: '2025',
     periodLabel: '2025 – Present',
     title: 'Competitive Programming & Algorithmic Foundations',
-    organization: 'ASU Coding Club · Amman CPC · IEEEXtreme',
+    organization: 'ASU Coding Club · Amman CPC',
     location: 'Amman, Jordan',
     badge: 'ALGORITHMS',
     badgeTone: 'neutral',
     oneLineResult:
-      'Competed in Amman CPC 2025, 24-hour IEEEXtreme 19.0, and regional AI/engineering hackathons.',
+      'Competed in Amman CPC 2025, and regional AI/engineering hackathons.',
     context:
       'Strengthened algorithmic problem solving, graph/search techniques, and debugging speed under timed contest constraints.',
     responsibility:
-      'Participated as a collegiate contestant in Amman CPC 2025 and IEEEXtreme 19.0, practiced in ASU Coding Club, and collaborated in Replit, AI Week, Hack Ramadan, and UNI Agents hackathons.',
+      'Participated as a collegiate contestant in Amman CPC 2025, practiced in ASU Coding Club, and collaborated in Replit, AI Week, Hack Ramadan, and UNI Agents hackathons.',
     technicalDecisions:
       'Practiced primarily in C++ and Java for predictable memory/time complexity during timed algorithmic rounds.',
     result:
-      'Built strong DSA foundations and contributed to the 3rd-place ROOMS by VISION team in the 2026 Replit AI Hackathon.',
+      'Built strong DSA foundations and contributed to the 3rd-place ROOMS by VISION team in the 2026 THE AI HACKATHON.',
     relatedProjectIds: ['rooms', 'happensbefore'],
     evidenceIds: ['replit-award-2026']
   }
