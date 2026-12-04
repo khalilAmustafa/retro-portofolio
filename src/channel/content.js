@@ -11,8 +11,9 @@ const editions={
  happensbefore:{cover:['HAPPENS','BEFORE'],line:'Concurrency trace analysis, currently in development.',intro:'An in-development Java project for concurrency trace capture and happens-before analysis. Requirements and architecture are specified; the execution core is being built.',decisionTitle:'Start with trace capture and causal analysis.',role:'Requirements, Java scaffold & causal-trace design',result:'In development · Execution core being built',medium:'Systems / In development'},
  'abyss-of-the-loss':{cover:['ABYSS','OF THE LOSS'],line:'A playable Godot horror game for the browser.',intro:'A browser-playable Godot horror game with interactive rooms, movement states, and lighting triggers.',decisionTitle:'Keep the game compatible with browser export.',role:'GDScript gameplay, room transitions & web export',result:'Playable browser build · Open source',medium:'Playable game'},
 };
+const lifecycle={rooms:'LIVE PRODUCT', 'space-day':'DELIVERED',bandup:'LIVE BETA', 'vision-career':'PROTOTYPE',futureing:'PRIVATE PROTOTYPE','nasa-space-apps':'DELIVERED',makan:'EXPERIMENTAL POC',happensbefore:'IN DEVELOPMENT','abyss-of-the-loss':'PLAYABLE BUILD'};
 export const projectIds=Object.keys(editions);
-export const channelProjects=projectIds.map(id=>({...catalogProjectsById[id],...editions[id],edition:projectIds.indexOf(id)+1}));
+export const channelProjects=projectIds.map(id=>({...catalogProjectsById[id],...editions[id],lifecycle:lifecycle[id],edition:projectIds.indexOf(id)+1}));
 export const channelProjectsById=Object.fromEntries(channelProjects.map(p=>[p.id,p]));
 export const atlasPlaces=[
  {id:'amman',name:'Amman',country:'Jordan',lat:31.95,lon:35.93,kind:'Home',copy:'Computer Science at ASU in Jordan.',projects:['space-day','nasa-space-apps','rooms']},
