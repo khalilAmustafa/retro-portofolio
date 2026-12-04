@@ -23,7 +23,7 @@ export const educationData = {
       ],
       activities: [
         'Active member of ASU Coding Club (algorithmic practice & peer problem solving)',
-        'Collegiate contestant in Amman CPC 2025 and IEEEXtreme 19.0'
+        'Collegiate contestant in Amman CPC 2025'
       ],
       media: {
         src: 'assets/education/asu.webp',
