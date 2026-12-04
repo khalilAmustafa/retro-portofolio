@@ -1,4 +1,4 @@
-import { sakkPhoto } from './portfolio-photo-previews.js';
+import sakkPhoto from './sakk-event-photo.js';
 import roomsPhoto from './competition-rooms-photo.js';
 import grandtechPhoto from './competition-grandtech-photo.js';
 import { catalog } from './content.js';
