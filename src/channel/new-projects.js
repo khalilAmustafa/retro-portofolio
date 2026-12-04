@@ -1,5 +1,5 @@
 import atharCapture from './athar-capture.js';
-import sakkCapture from './sakk-capture.js';
+import sakkCapture, { sakkDashboard } from './sakk-capture.js';
 import balakCapture from './balak-capture.js';
 export const newProjects={
   "sakk": {
@@ -234,7 +234,7 @@ export const newProjects={
     "media": []
   }
 };
-newProjects.sakk.media=[{src:sakkCapture,type:'image',ready:true,alt:'SAKK product presentation showing the cheque assessment interface',caption:'Supplied product-screen presentation · synthetic example data'}];
+newProjects.sakk.media=[{src:sakkCapture,type:'image',ready:true,alt:'SAKK cheque assessment result with risk factors, recommendation and buyer profile',caption:'Actual application screenshot · seeded demo data · cheque assessment'},{src:sakkDashboard,type:'image',ready:true,alt:'SAKK merchant dashboard with cheque exposure and upcoming payment dates',caption:'Actual application screenshot · seeded demo data · merchant dashboard'}];
 newProjects.balak.media=[{src:balakCapture,type:'image',ready:true,alt:'Balak product presentation from VISION team repository',caption:'Supplied product presentation from VISION team repository; illustrative mobile interface'}];
 
 newProjects.athar.media=[{src:atharCapture,type:'image',ready:true,alt:'Athar live 3D shop simulation: the mistaken transfer scenario',caption:'Actual live Replit capture · Level 1: الحوالة بالغلط'}];
