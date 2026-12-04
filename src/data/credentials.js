@@ -19,8 +19,8 @@ export const credentialsData = {
   honorsAndCompetitions: [
     {
       id: 'replit-hackathon-2026',
-      title: '3rd Place — Replit AI Hackathon',
-      issuer: 'Replit Global AI Hackathon',
+      title: '3rd Place — THE AI HACKATHON',
+      issuer: 'THE AI HACKATHON · Replit & Fikr Ventures',
       dateIso: '2026',
       dateLabel: '2026',
       categoryLabel: 'TEAM HACKATHON AWARD',
@@ -55,19 +55,6 @@ export const credentialsData = {
       tone: 'neutral',
       summary:
         'Competed in timed team algorithmic problem-solving rounds covering graph algorithms, dynamic programming, and data structures.',
-      route: null,
-      routeLabel: null,
-      evidenceId: null
-    },
-    {
-      id: 'ieeextreme-19',
-      title: 'IEEEXtreme 19.0 Programming Competition',
-      issuer: 'IEEE',
-      dateIso: '2025',
-      dateLabel: '2025',
-      categoryLabel: '24-HOUR GLOBAL CONTEST',
-      tone: 'neutral',
-      summary: 'Participated in IEEE’s global 24-hour competitive programming challenge.',
       route: null,
       routeLabel: null,
       evidenceId: null
