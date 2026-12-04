@@ -23,7 +23,7 @@ export const projects = [
     tagline: 'Multiplayer study challenges and AI-assisted peer learning rooms.',
     categories: ['Shipped', 'Applied AI'],
     status: 'active',
-    statusLabel: '3RD PLACE · REPLIT AI HACKATHON',
+    statusLabel: '3RD PLACE WINNER · THE AI HACKATHON',
     statusTone: 'award',
     featured: true,
     summary:
@@ -33,7 +33,7 @@ export const projects = [
     personalRole:
       'Designed and implemented interactive challenge state transitions, structured AI prompt/feedback integration, and round progression logic.',
     teamOrEventContext:
-      'Built collaboratively with the ROOMS by VISION hackathon team; awarded 3rd Place in the Replit AI Hackathon (2026). Gameplay video and pitch captures are shared team artifacts.',
+      'Built collaboratively with the ROOMS by VISION hackathon team; awarded 3rd Place in the THE AI HACKATHON (2026). Gameplay video and pitch captures are shared team artifacts.',
     architecture: {
       title: 'Session & Challenge Flow',
       nodes: [
@@ -57,7 +57,7 @@ export const projects = [
     },
     outcomes: [
       {
-        text: 'Awarded 3rd Place — Replit AI Hackathon (2026) as part of the ROOMS by VISION team.',
+        text: 'Won 3rd Place — THE AI HACKATHON (2026) with ROOMS by VISION among 45+ teams and 180+ participants.',
         scope: 'Team award',
         evidenceId: 'replit-award-2026'
       }
