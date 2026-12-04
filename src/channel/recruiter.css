@@ -31,3 +31,5 @@
 .ticket-barcode{display:block;width:54px;height:18px;background:repeating-linear-gradient(90deg,#526247 0 1px,transparent 1px 3px,#526247 3px 5px,transparent 5px 8px);opacity:.65}
 .competition-ticket footer a{min-height:32px;display:flex;align-items:center;text-decoration:underline}
 @media(max-width:650px){.recruiter-heading{padding:12px 1px}.recruiter-heading p{font-size:12px}.recruiter-experience,.recruiter-competitions{padding:0 3px 18px}.recruiter-atlas{height:520px;min-height:520px}.recruiter-history article{grid-template-columns:1fr;gap:5px}.competition-board{grid-template-columns:1fr;gap:12px}.competition-ticket{min-height:180px}.channel-nav nav{gap:6px}.channel-nav nav>a{font-size:10px;min-width:0}}
+
+.ticket-photo{margin:12px 0 0;padding:5px;background:#f1eddc;border:1px solid #8a987a;box-shadow:1px 2px 0 #52624730}.ticket-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#343d2d}.tape-bottom>span{font-size:clamp(7px,1vw,10px);line-height:1.1;white-space:normal}
