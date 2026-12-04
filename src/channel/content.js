@@ -1,3 +1,4 @@
+import { masarPhoto } from './portfolio-photo-previews.js';
 import { contentCatalog,catalogProjectsById } from '../data/content-catalog.js';
 export const catalog=contentCatalog;
 const editions={
@@ -13,7 +14,7 @@ const editions={
 };
 const lifecycle={rooms:'LIVE PRODUCT', 'space-day':'DELIVERED',bandup:'LIVE BETA', 'vision-career':'PROTOTYPE',futureing:'PRIVATE PROTOTYPE','nasa-space-apps':'DELIVERED',makan:'EXPERIMENTAL POC',happensbefore:'IN DEVELOPMENT','abyss-of-the-loss':'PLAYABLE BUILD'};
 export const projectIds=Object.keys(editions);
-export const channelProjects=projectIds.map(id=>({...catalogProjectsById[id],...editions[id],lifecycle:lifecycle[id],edition:projectIds.indexOf(id)+1}));
+export const channelProjects=projectIds.map(id=>({...catalogProjectsById[id],...editions[id],...(id==='vision-career'?{media:[{src:masarPhoto,alt:'Masar application shown in its original demonstration video',caption:'Frame from original Masar app demonstration video',type:'image',ready:true}]}:{}),lifecycle:lifecycle[id],edition:projectIds.indexOf(id)+1}));
 export const channelProjectsById=Object.fromEntries(channelProjects.map(p=>[p.id,p]));
 export const atlasPlaces=[
  {id:'amman',name:'Amman',country:'Jordan',lat:31.95,lon:35.93,kind:'Home',copy:'Computer Science at ASU in Jordan.',projects:['space-day','nasa-space-apps','rooms']},
