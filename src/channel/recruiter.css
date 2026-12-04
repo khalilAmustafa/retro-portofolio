@@ -33,3 +33,27 @@
 @media(max-width:650px){.recruiter-heading{padding:12px 1px}.recruiter-heading p{font-size:12px}.recruiter-experience,.recruiter-competitions{padding:0 3px 18px}.recruiter-atlas{height:520px;min-height:520px}.recruiter-history article{grid-template-columns:1fr;gap:5px}.competition-board{grid-template-columns:1fr;gap:12px}.competition-ticket{min-height:180px}.channel-nav nav{gap:6px}.channel-nav nav>a{font-size:10px;min-width:0}}
 
 .ticket-photo{margin:12px 0 0;padding:5px;background:#f1eddc;border:1px solid #8a987a;box-shadow:1px 2px 0 #52624730}.ticket-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#343d2d}.tape-bottom>span{font-size:clamp(7px,1vw,10px);line-height:1.1;white-space:normal}
+
+/* Readable recruiter edition: typography serves content, not decoration. */
+#channel-context[hidden]{display:none!important}
+.channel-nav nav{font:500 clamp(11px,1.25vw,14px)/1.2 var(--channel-body);gap:clamp(8px,2vw,24px)}
+.channel-footer{justify-content:center;gap:24px;font:500 12px var(--channel-body)}
+.collection-hint{justify-content:flex-end;height:36px}
+.collection-hint>[data-project-index]{font:500 12px var(--channel-body);min-height:36px}
+.collection-caption p{font:13px/1.4 var(--channel-body);max-width:420px}
+.collection-caption h1{font-size:20px}
+.tape-bottom>span{max-width:100%;font:600 clamp(9px,calc(var(--tape-width)*.055),14px)/1.15 var(--channel-body);letter-spacing:0}
+.case-top{justify-content:flex-end;font:600 13px/1.4 var(--channel-body)}
+.case-top>span:last-child{font-size:13px;max-width:100%}
+.case-heading>span{font:13px/1.4 var(--channel-body)}
+.case-meta span,.case-tools span,.case-next>span,.case-book figcaption{font-size:12px;line-height:1.45}
+.case-system-node p{font-size:13px;line-height:1.45}
+.journey-stop-text small,.journey-selected-city h2 small,.journey-selection>a{font:12px/1.4 var(--channel-body)}
+.journey-selection>p{font-size:14px}
+.recruiter-history .recruiter-period,.recruiter-history small,.recruiter-history summary,.recruiter-project-links a,.recruiter-credentials a{font:12px/1.5 var(--channel-body)}
+.ticket-top{justify-content:flex-end;font:12px var(--channel-body)}
+.ticket-stamp{font:700 13px/1.2 var(--channel-body)}
+.ticket-event,.competition-ticket footer{font:12px/1.4 var(--channel-body)}
+.competition-ticket p{font-size:14px}
+.competition-ticket footer{justify-content:flex-start}
+@media(max-width:650px){.channel-nav nav{font-size:11px;gap:5px}.channel-footer{font-size:12px;gap:18px}.collection-caption p{font-size:12px}.collection-caption h1{font-size:18px}.journey-selection>p{font-size:13px}.case-top>span:last-child{font-size:12px}}
