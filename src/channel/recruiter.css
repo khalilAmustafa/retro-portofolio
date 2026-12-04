@@ -58,139 +58,20 @@
 .competition-ticket footer{justify-content:flex-start}
 @media(max-width:650px){.channel-nav nav{font-size:11px;gap:5px}.channel-footer{font-size:12px;gap:18px}.collection-caption p{font-size:12px}.collection-caption h1{font-size:18px}.journey-selection>p{font-size:13px}.case-top>span:last-child{font-size:12px}}
 
-/* A portrait CRT cabinet instead of shrinking a landscape TV screen. */
-#crt-touch-controls{display:none}
-@media(max-width:900px),(max-height:520px){
- body[data-desk=inside],body[data-desk=entering]{background:#d4c8a8}
- body[data-desk=inside] #physical-crt,body[data-desk=entering] #physical-crt{visibility:hidden}
- body[data-desk=inside] #channel-screen,body[data-desk=entering] #channel-screen,
- .channel-fallback #channel-screen{left:8px!important;top:max(8px,env(safe-area-inset-top))!important;width:calc(100% - 16px)!important;height:calc(100dvh - max(8px,env(safe-area-inset-top)) - 116px - env(safe-area-inset-bottom))!important;border:6px solid #353c2b;border-radius:22px;padding:9px 10px 3px;background:var(--channel-paper);box-shadow:0 0 0 2px #9b9071,inset 0 0 24px #82906c20;overflow:hidden}
- body[data-desk=inside] #desk-return,body[data-desk=entering] #desk-return{display:none}
- body[data-desk=inside] #crt-touch-controls,.channel-fallback #crt-touch-controls{display:grid;position:fixed;z-index:30;bottom:max(6px,env(safe-area-inset-bottom));left:8px;right:8px;height:104px;padding:5px 8px;gap:5px;background:#414936;border:2px solid #a99e7d;border-radius:10px;grid-template-rows:1fr 1fr}
- .crt-channel-keys,.crt-knobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
- #crt-touch-controls button{min-height:44px;border:1px solid #768065;background:#252d23;color:#eae5ce;border-radius:4px;font:600 12px/1.2 var(--channel-body);padding:4px;box-shadow:0 2px 0 #151b13;touch-action:manipulation}
- #crt-touch-controls button[aria-pressed=true]{border-color:#c0dc8b;background:#526443;color:#f4f0da;box-shadow:inset 0 0 0 1px #accd7266}
- #crt-touch-controls button[data-crt=power]{background:#633f34}
- .channel-nav{height:42px;justify-content:center;gap:0}
- .channel-nav nav{display:none}
- .channel-wordmark{font-size:16px;min-height:40px}
- .channel-footer{height:44px;gap:22px}
- .channel-footer>a{min-height:44px}
- .collection-hint{height:30px}
- .collection-hint>[data-project-index]{min-height:30px;padding:3px}
- .collection-caption{min-height:0;padding:4px 0 0}
- .collection-caption h1{font-size:20px;margin:3px 0}
- .collection-caption p{font-size:13px;max-width:100%}
- .collection-stage{min-height:100px}
- .collection-open{min-height:44px}
- .collection-markers{justify-content:flex-start}
- .collection-controls>button{min-width:44px}
- .case-book{padding:4px 4px 24px}
- .case-heading h1{font-size:clamp(32px,9vw,52px);overflow-wrap:anywhere}
- .case-heading>p{font-size:18px}
- .case-meta{font-size:13px;gap:16px}
- .case-meta>div:first-child{max-width:100%}
- .case-links a,.case-outcomes a{font-size:13px}
- .case-system-node>p{font-size:13px}
- .recruiter-atlas{height:auto;min-height:0;padding-bottom:12px}
- .recruiter-atlas .channel-atlas{height:auto;overflow:visible}
- .recruiter-atlas .journey-shell{height:auto}
- .recruiter-atlas .journey-layout{display:flex;flex-direction:column;gap:12px}
- .recruiter-atlas .journey-map{height:clamp(220px,50vw,390px);flex:none}
- .recruiter-atlas .journey-stops{flex:none;height:auto;overflow:visible}
- .journey-stops nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}
- .journey-stops nav button{min-height:54px;padding:8px;min-width:0}
- .journey-stop-text strong{font-size:18px}
- .journey-stop-text small{font-size:11px}
- .journey-selection{min-height:0;padding:4px 0}
- .competition-board{grid-template-columns:1fr}
- .competition-ticket footer a,.recruiter-project-links a{min-height:44px}
-}
-@media(max-height:520px) and (orientation:landscape){
- body[data-desk=inside] #crt-touch-controls,.channel-fallback #crt-touch-controls{left:auto;right:8px;top:8px;bottom:8px;width:154px;height:auto;grid-template-rows:1fr 1fr}
- .crt-channel-keys,.crt-knobs{grid-template-columns:1fr;gap:4px}
- body[data-desk=inside] #channel-screen,body[data-desk=entering] #channel-screen,.channel-fallback #channel-screen{width:calc(100% - 178px)!important;height:calc(100dvh - 16px)!important}
- .collection-caption p{display:none}
- .collection-stage{min-height:64px}
- .collection-caption h1{font-size:16px}
- .collection-hint{height:22px}
- .collection-open{min-height:36px}
- .channel-footer{height:32px}
-}
-@media(min-width:901px) and (min-height:521px){
- .channel-fallback #crt-touch-controls{display:flex;position:fixed;z-index:30;bottom:8px;left:50%;transform:translateX(-50%);gap:8px;padding:5px;background:#414936;border-radius:8px;color:#eae5ce}
- .channel-fallback #crt-touch-controls button{min-height:44px;padding:8px 14px;background:#252d23;color:#eae5ce;border:1px solid #768065;border-radius:4px}
- .channel-fallback #crt-touch-controls button[aria-pressed=true]{background:#526443}
- .channel-fallback #channel-screen{height:calc(100dvh - 80px)!important}
-}
 
-/* The mobile control deck uses the same olive Bakelite, recessed keys and green lamps as the physical TV. */
-@media(max-width:900px),(max-height:520px){
- body[data-desk=inside] #channel-screen,body[data-desk=entering] #channel-screen,.channel-fallback #channel-screen{
- height:calc(100dvh - max(8px,env(safe-area-inset-top)) - 82px - env(safe-area-inset-bottom))!important;
- border-radius:19px 19px 13px 13px;
- }
- body[data-desk=inside] #crt-touch-controls,.channel-fallback #crt-touch-controls{
- height:70px;display:flex;align-items:center;gap:9px;padding:7px 10px;
- border:3px solid #b7ac8b;border-radius:9px;
- background:linear-gradient(170deg,#626b4c,#424a35 80%);
- box-shadow:inset 0 2px 2px #9b9f7555,inset 0 -2px 3px #292f20,0 2px 0 #988d6f;
- }
- .crt-channel-keys{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:4px;background:#303527;border:1px solid #929578;border-radius:4px;box-shadow:inset 0 2px 4px #191f18}
- #crt-touch-controls button{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:44px;padding:4px 3px;border-radius:2px;border:1px solid #181d17;background:linear-gradient(#42473b,#292f25 55%,#22281f);color:#e0ddc7;box-shadow:inset 0 1px 0 #75796a,inset 0 -2px 0 #151a14,0 1px 2px #151a14;font:600 clamp(10px,3vw,13px)/1.1 var(--channel-body)}
- #crt-touch-controls button i{display:block;flex:none;width:6px;height:6px;border-radius:50%;background:#404d33;border:1px solid #171f13;box-shadow:inset 0 1px 2px #0008}
- #crt-touch-controls button[aria-pressed=true]{border-color:#151b13;background:linear-gradient(#242a20,#30382a);box-shadow:inset 0 2px 4px #10150f,0 1px 0 #62674e;color:#ece8d4}
- #crt-touch-controls button[aria-pressed=true] i{background:#b3df76;box-shadow:0 0 5px #afe870,inset 0 1px 0 #e4ffac}
- #crt-touch-controls button:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #10150f}
- .crt-speaker{flex:0 0 23px;height:42px;background:repeating-linear-gradient(0deg,#252c20 0 3px,#798064 3px 5px,transparent 5px 8px);border-radius:2px;opacity:.8}
- body[data-desk=inside]:not(.channel-fallback) #desk-return{display:block;position:fixed;left:auto;right:22px;top:max(15px,calc(env(safe-area-inset-top) + 7px));bottom:auto;z-index:25;min-height:40px;padding:4px 7px;border:0;background:transparent;box-shadow:none;color:#536249;font:600 12px var(--channel-body);backdrop-filter:none}
-}
-@media(max-height:520px) and (orientation:landscape){
- body[data-desk=inside] #crt-touch-controls,.channel-fallback #crt-touch-controls{height:auto;width:130px;flex-direction:column;justify-content:center;padding:12px 9px;gap:16px}
- .crt-channel-keys{width:100%;flex:none;grid-template-columns:1fr;gap:8px}
- #crt-touch-controls button{font-size:13px;justify-content:flex-start;padding-left:10px}
- .crt-speaker{flex:none;width:90px;height:45px}
- body[data-desk=inside] #channel-screen,body[data-desk=entering] #channel-screen,.channel-fallback #channel-screen{width:calc(100% - 154px)!important;height:calc(100dvh - 16px)!important}
- body[data-desk=inside]:not(.channel-fallback) #desk-return{right:22px;top:18px;background:#393f2e;color:#e6e0c8}
-}
-@media(min-width:901px) and (min-height:521px){
- .channel-fallback #crt-touch-controls .crt-channel-keys{display:flex;gap:8px}
- .channel-fallback #crt-touch-controls .crt-channel-keys button{display:flex;align-items:center;gap:9px;background:#252d23}
- .channel-fallback #crt-touch-controls button i{display:block;width:7px;height:7px;border-radius:50%;background:#48543b}
- .channel-fallback #crt-touch-controls button[aria-pressed=true] i{background:#b3df76;box-shadow:0 0 5px #afe870}
-}
-
-
-/* Restore the original CRT optical stack from src/styles/shell.css.
-   Keep the cabinet, content layout, and 3D collection intact. */
-.channel-crt-content{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;position:relative;}
-.channel-crt-authentic #channel-screen:not([data-transition]) .channel-crt-content{filter:url(#crt-barrel-filter)}
-#channel-screen .channel-glass{background:none;box-shadow:none;z-index:25;overflow:hidden;border-radius:inherit;pointer-events:none}
-.crt-scanlines {
-  opacity: 0.75;
-}
-
-.crt-phosphor-mask {
-  opacity: 0.6;
-}
-
-.crt-glass-curvature {
-  display: none !important;
-}
-#channel-screen .crt-glass-curvature{border-radius:inherit}
-
-
-/* Independent lightweight edition: original 2D cabinet, no room or camera. */
-body.simple-portfolio{--font-mono:var(--channel-mono);--font-body:var(--channel-body);--ink:var(--channel-ink);--forest:#34412d;background:#23251e;overflow:hidden}
-.simple-portfolio #simple-tv{height:100dvh;min-height:0;grid-template-columns:minmax(0,1fr) clamp(132px,17vw,270px)}
-.simple-portfolio #channel-screen{position:absolute;inset:0;width:100%;height:100%;padding:3.4% 4.4%;border:0;border-radius:inherit;background:radial-gradient(ellipse at 45% 40%,#F5F1E6 0%,#ECE6D5 68%,#D3CBAC 100%);box-shadow:inset 0 0 35px #aaa98b;transition:transform .32s ease,opacity .2s ease}
-.simple-portfolio #simple-tv.is-off #channel-screen{transform:scaleY(.004) scaleX(.7);opacity:0}
-.simple-portfolio #crt-touch-controls{display:flex;position:relative;inset:auto;width:auto;height:auto;min-width:0;gap:clamp(8px,2vh,24px);color:#e4e0c9;overflow:auto}
-.simple-portfolio #crt-touch-controls .channel-button{color:#e1decb;min-height:44px;font-family:var(--channel-mono)}
-.simple-portfolio #crt-touch-controls .channel-dial{width:68%;height:68%;padding:0;display:block}
-.simple-portfolio .dial-face{width:clamp(82px,11vw,150px)}
-.simple-portfolio .dial-mark{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(calc(clamp(82px,11vw,150px) * -.47)) rotate(calc(var(--angle) * -1))}
-.simple-portfolio .channel-nav nav{display:flex}
-@media(max-height:650px) and (min-width:701px){.simple-portfolio #crt-touch-controls{padding:10px;gap:8px}.simple-portfolio .dial-face{width:90px;margin:4px auto}.simple-portfolio .dial-mark{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-43px) rotate(calc(var(--angle) * -1))}.simple-portfolio .speaker{gap:3px}.simple-portfolio .speaker span{height:4px}.simple-portfolio .brand{font-size:10px}.simple-portfolio .channel-button{height:35px;min-height:35px!important}.simple-portfolio .bottom-controls{padding:0}.simple-portfolio .model{margin-top:0}}
-@media(max-width:700px) and (orientation:portrait){.simple-portfolio #simple-tv{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;padding:5px;gap:5px;border-radius:15px}.simple-portfolio .glass{inset:5% 5.8%;border-radius:9% / 4%}.simple-portfolio #channel-screen{padding:4% 3%}.simple-portfolio #crt-touch-controls{padding:8px;display:grid;grid-template-columns:48px minmax(0,1fr) 35px;align-items:center;gap:8px;overflow:visible}.simple-portfolio .channel-control>.engraved,.simple-portfolio .dial-tip,.simple-portfolio .dial-marks,.simple-portfolio .speaker,.simple-portfolio .brand,.simple-portfolio .model,.simple-portfolio .sound-control,.simple-portfolio .power-control>.engraved{display:none}.simple-portfolio .dial-face{width:48px;margin:0}.simple-portfolio .channel-buttons{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.simple-portfolio #crt-touch-controls .channel-button{padding:3px;justify-content:center;font-size:9px;gap:3px}.simple-portfolio .channel-button .number{display:none}.simple-portfolio .button-led{width:6px;height:6px;flex-basis:6px}.simple-portfolio .channel-nav nav{display:none}.simple-portfolio .bottom-controls{padding:0}.simple-portfolio .power-control{gap:4px}.simple-portfolio .power{height:33px;width:27px}.simple-portfolio .channel-wordmark{font-size:14px}}
-@media(max-height:520px) and (orientation:landscape){.simple-portfolio #simple-tv{grid-template-columns:minmax(0,1fr) 132px}.simple-portfolio #crt-touch-controls{padding:6px;gap:5px}.simple-portfolio .dial-face{width:65px;margin:2px auto}.simple-portfolio .dial-mark{transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-31px) rotate(calc(var(--angle) * -1))}.simple-portfolio .dial-tip,.simple-portfolio .brand,.simple-portfolio .model{display:none}.simple-portfolio .speaker{display:none}.simple-portfolio #crt-touch-controls .channel-button{min-height:30px!important;height:30px;padding:3px 5px;font-size:10px}.simple-portfolio .channel-nav nav{display:flex}.simple-portfolio #channel-screen{padding:2% 3%}}
+/* Original legacy.html cabinet owns all optics and physical controls. */
+body.simple-portfolio{background:#23251e;overflow:auto;height:auto;min-height:100svh}
+.simple-portfolio #tv{margin:auto}
+.simple-portfolio #screen-content{overflow:hidden;min-height:0}
+.simple-portfolio #channel-screen{position:relative;inset:auto;width:100%;height:100%;flex:1;min-height:0;border-radius:0;background:transparent;box-shadow:none;padding:0;isolation:auto}
+.simple-portfolio .screen-header{flex:none}
+.simple-portfolio .screen-header .channel-wordmark{font:inherit;letter-spacing:inherit}
+.simple-portfolio .screen-footer{flex:none}
+.simple-contact-links{white-space:nowrap;font-family:var(--font-mono)}
+.simple-contact-links a{text-decoration:underline}
+.simple-portfolio .collection-stage{min-height:65px}
+.simple-portfolio .collection-caption{min-height:0}
+.simple-portfolio .collection-caption p{font-size:12px}
+.simple-portfolio .controls .channel-button{color:#e1decb;font-family:var(--font-mono)}
+.simple-portfolio .controls .power{color:#cccdb7}
+@media(max-width:760px){.simple-portfolio #tv{height:100dvh;min-height:550px;grid-template-rows:minmax(340px,1fr) auto}.simple-portfolio .screen-assembly{min-height:0}.simple-portfolio .controls{grid-template-columns:85px 1fr}.simple-portfolio .channel-buttons{grid-template-columns:1fr}.simple-portfolio .channel-button:last-child{grid-column:auto}.simple-portfolio .screen-footer{gap:5px}.simple-portfolio .simple-contact-links{font-size:8px}.simple-portfolio .footer-signal-status{display:none}.simple-portfolio .recruiter-atlas{height:auto;min-height:0}.simple-portfolio .recruiter-atlas .channel-atlas,.simple-portfolio .recruiter-atlas .journey-shell{height:auto}.simple-portfolio .recruiter-atlas .journey-layout{display:flex;flex-direction:column}.simple-portfolio .recruiter-atlas .journey-map{height:250px;flex:none}.simple-portfolio .recruiter-atlas .journey-stops{height:auto;overflow:visible;flex:none}}
