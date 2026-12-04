@@ -14,11 +14,11 @@ export const evidenceRegistry = [
   },
   {
     id: 'replit-award-2026',
-    title: '3rd Place — Replit AI Hackathon',
+    title: '3rd Place — THE AI HACKATHON',
     type: 'award',
     date: '2026',
     attribution: 'team',
-    issuer: 'Replit AI Hackathon',
+    issuer: 'THE AI HACKATHON',
     summary:
       'Awarded 3rd place as part of the ROOMS by VISION team for interactive multiplayer and AI-assisted study challenges.',
     href: 'https://rka14406.github.io/RKAs_portfolio/',
