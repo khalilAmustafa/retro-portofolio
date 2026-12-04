@@ -113,7 +113,7 @@ export function createTvModel(spec=TV_SPEC){
  const step=270/Math.max(1,spec.channels.length-1);
  for(let i=0;i<spec.channels.length;i++){
   const a=(-135+i*step)*Math.PI/180;
-  label(String(i+1),cx+Math.sin(a)*96,149-Math.cos(a)*96,24,21,'#dedcc5',22);
+  const number=label(String(i+1),cx+Math.sin(a)*96,149-Math.cos(a)*96,24,21,'#dedcc5',22);if(number)number.userData.controlId=`channel-${spec.channels[i]}`;
  }
  const leds=[];
  spec.channels.forEach((id,i)=>{
@@ -126,16 +126,21 @@ export function createTvModel(spec=TV_SPEC){
   const printed=label(spec.labels[i],1435,y,159,27,'#e1ddc9',22);if(printed)printed.userData.controlId=`channel-${id}`;
  });
  for(let i=0;i<5;i++)pixelBox('speaker-slot',219,6,.025,cx,744+i*12,.32,m.dark,.008);
+ let pointer;
+ if(!spec.portfolioControls){
  label('MUTE',1362,817,75,15,'#dedcc5',17);
  const vol=world(1362,867);const volume=disc('volume-knob',.115,.07,vol.x,vol.y,.36,m.black);controls.set('volume',volume);
- const pointer=pixelBox('volume-pointer',5,25,.012,1366,860,.41,m.grip,.004);pointer.rotation.z=-.45;
+ pointer=pixelBox('volume-pointer',5,25,.012,1366,860,.41,m.grip,.004);pointer.rotation.z=-.45;
  pointer.userData.controlId='volume';
- label('POWER',1482,820,65,15,'#dedcc5',17);
+ }
+ label(spec.portfolioControls?'DESK':'POWER',1482,820,65,15,'#dedcc5',17);
  const power=pixelBox('power',32,44,.055,1482,867,.36,m.black,.006);controls.set('power',power);
- const onLabel=label('I',1482,858,16,12,'#ede7cd',18),offLabel=label('O',1482,878,16,12,'#ede7cd',18);
+ const onLabel=label(spec.portfolioControls?'↶':'I',1482,858,16,12,'#ede7cd',18),offLabel=label(spec.portfolioControls?'':'O',1482,878,16,12,'#ede7cd',18);
  for(const l of[onLabel,offLabel])if(l)l.userData.controlId='power';
+ if(!spec.portfolioControls){
  pixelBox('volume-track',87,5,.015,1362,927,.34,m.dark,.004);
  const slider=world(1340,927);disc('volume-slider',.024,.015,slider.x,slider.y,.36,m.grip);
+ }
  label('K H A L I L',cx,966,150,17,'#e5ddc7',17);
  for(const y of[25,974]){const p=world(1532,y);disc('panel-screw',.014,.012,p.x,p.y,.32,m.metal);}
  for(const x of[-2,2])box('foot',.7,.12,.55,x,-spec.height/2-.04,-.45,m.black,.025);
@@ -148,7 +153,7 @@ export function createTvModel(spec=TV_SPEC){
   leds.forEach((led,i)=>{led.material.emissiveIntensity=i===n?1.3:0;led.material.color.set(i===n?'#b2e884':'#3c5031');});
  }
  setSelection(0);
- return{root,screenAnchor,screenSurface,controls,setSelection,setMuted(value){pointer.rotation.z=value ? .85 : -.45;},setScreenTexture(texture){m.screen.map=texture;m.screen.color.set(texture?'white':'#e8e6cf');m.screen.needsUpdate=true;},dispose(){
+ return{root,screenAnchor,screenSurface,controls,setSelection,setMuted(value){if(pointer)pointer.rotation.z=value ? .85 : -.45;},setScreenTexture(texture){m.screen.map=texture;m.screen.color.set(texture?'white':'#e8e6cf');m.screen.needsUpdate=true;},dispose(){
   const geometries=new Set(),extraMaterials=new Set();root.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.material)for(const mat of [].concat(o.material))if(!Object.values(m).includes(mat))extraMaterials.add(mat);});
   geometries.forEach(g=>g.dispose());extraMaterials.forEach(mat=>mat.dispose());owned.dispose();
  }};
