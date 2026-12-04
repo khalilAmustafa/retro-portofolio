@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { createTvModel } from '../experience/tv-model.js';
+import { TV_SPEC } from '../experience/tv-spec.js';
 import gsap from 'gsap';
 import { createDeskEnvironment } from './desk-environment.js';
 import { deskCameraPose,DESK_TV } from './desk-camera.js';
@@ -17,7 +18,7 @@ export function createTvFrame({canvas,onLayout,onControl,onUnavailable,onState=(
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
  const scene=new THREE.Scene();scene.background=new THREE.Color('#302c29');scene.fog=new THREE.Fog('#302c29',20,39);
- const camera=new THREE.PerspectiveCamera(42,1,.1,70),tv=createTvModel();tv.root.position.set(0,DESK_TV.y,DESK_TV.z);scene.add(tv.root);
+ const camera=new THREE.PerspectiveCamera(42,1,.1,70),tv=createTvModel({...TV_SPEC,channels:['projects','experience','competitions'],labels:['Projects','Experience','Competitions']});tv.root.position.set(0,DESK_TV.y,DESK_TV.z);scene.add(tv.root);
  const key=new THREE.DirectionalLight('#ffe1ab',.45);key.position.set(-4,7,7);scene.add(key);
  const fill=new THREE.DirectionalLight('#c7d6e2',.25);fill.position.set(5,4,4);scene.add(fill);
  const environment=new THREE.Scene();environment.background=new THREE.Color('#6c705c');
@@ -40,5 +41,5 @@ export function createTvFrame({canvas,onLayout,onControl,onUnavailable,onState=(
  const raycaster=new THREE.Raycaster();function click(event){const bounds=canvas.getBoundingClientRect();raycaster.setFromCamera(new THREE.Vector2((event.clientX-bounds.left)/bounds.width*2-1,-(event.clientY-bounds.top)/bounds.height*2+1),camera);const hit=raycaster.intersectObject(tv.root,true)[0];if(!hit)return;const id=hit.object.userData.controlId??[...tv.controls].find(([,o])=>o===hit.object)?.[0];if(id)onControl(id);else if(!inside&&['curved-glass','phosphor-surface','screen-backing'].includes(hit.object.name))onControl('enter');}
  const preference=()=>setEntered(inside,{immediate:true});reducedMotion.addEventListener('change',preference);
  canvas.addEventListener('click',click);window.addEventListener('resize',resize);resize();
- return {setEntered,get progress(){return motion.progress;},get isEntered(){return inside;},setSelection(index){tv.setSelection(index);render();},resize,metrics:()=>({frames,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,desk:true,progress:motion.progress}),dispose(){disposed=true;tween?.kill();canvas.removeEventListener('click',click);window.removeEventListener('resize',resize);reducedMotion.removeEventListener('change',preference);desk.dispose();tv.dispose();welcomeTexture.dispose();target.dispose();renderer.dispose();}};
+ return {setEntered,get progress(){return motion.progress;},get isEntered(){return inside;},setSelection(index){tv.setSelection(index);render();},setMuted(value){tv.setMuted?.(value);render();},resize,metrics:()=>({frames,triangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,desk:true,progress:motion.progress}),dispose(){disposed=true;tween?.kill();canvas.removeEventListener('click',click);window.removeEventListener('resize',resize);reducedMotion.removeEventListener('change',preference);desk.dispose();tv.dispose();welcomeTexture.dispose();target.dispose();renderer.dispose();}};
 }
