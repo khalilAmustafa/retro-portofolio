@@ -1,3 +1,4 @@
+import { sakkPhoto } from './portfolio-photo-previews.js';
 import roomsPhoto from './competition-rooms-photo.js';
 import grandtechPhoto from './competition-grandtech-photo.js';
 import { catalog } from './content.js';
@@ -22,7 +23,7 @@ export function renderExperience({reducedMotion}) {
 export function renderCompetitions(){
  const root=document.createElement('div');root.className='channel-scroll recruiter-competitions';
  const entries=[
- {name:'SAKK',event:'Jo-FinCERT AI Hackathon · Central Bank of Jordan',stamp:'2ND PLACE WINNER',kind:'award',date:'2026',copy:'Won second place and a JOD 4,000 team prize for AI-assisted cheque risk assessment and merchant credit decisions.',href:'https://github.com/L1iith/Sakk',external:true,proof:'https://jo.linkedin.com/in/yousef-kitaneh/ar'},
+ {name:'SAKK',event:'Jo-FinCERT AI Hackathon · Central Bank of Jordan',stamp:'2ND PLACE WINNER',kind:'award',date:'2026',copy:'Won second place and a JOD 4,000 team prize for AI-assisted cheque risk assessment and merchant credit decisions.',href:'https://github.com/L1iith/Sakk',external:true,photo:sakkPhoto,proof:'https://jo.linkedin.com/in/yousef-kitaneh/ar'},
  {name:'ROOMS by VISION',event:'THE AI HACKATHON · Replit & Fikr Ventures',stamp:'3RD PLACE WINNER',kind:'award',date:'2026',copy:'Won third place with my co-founder Raed Khalil among 45+ teams and 180+ participants. We built AI-powered multiplayer learning games.',href:'#projects/rooms',photo:roomsPhoto,proof:'https://jo.linkedin.com/in/jalal-masoud-0b2610132/ar'},
  {name:'Balak · VISION',event:'GrandTech’26 · IEEE Computer Society, Hashemite University',stamp:'2ND PLACE WINNER',kind:'award',date:'2026',copy:'Won second place with Team VISION for an Arabic-first AI mental wellness application combining private conversations and voice analysis.',photo:grandtechPhoto,proof:'https://lnkd.in/p/d75AZJzk'},
  {name:'Future Health Impact',event:'Future Health Impact Hackathon 2026',stamp:'TOP 10 FINALIST',kind:'finalist',date:'2026',copy:'Our team qualified among the top 10 projects out of 35 teams with a colorectal cancer early-detection concept.',proof:'https://ps.linkedin.com/company/aspujordan'}
