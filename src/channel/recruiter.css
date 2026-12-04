@@ -159,3 +159,22 @@
  .channel-fallback #crt-touch-controls button i{display:block;width:7px;height:7px;border-radius:50%;background:#48543b}
  .channel-fallback #crt-touch-controls button[aria-pressed=true] i{background:#b3df76;box-shadow:0 0 5px #afe870}
 }
+
+
+/* Restore the original CRT optical stack from src/styles/shell.css.
+   Keep the cabinet, content layout, and 3D collection intact. */
+.channel-crt-content{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;position:relative;}
+.channel-crt-authentic #channel-screen:not([data-transition]) .channel-crt-content{filter:url(#crt-barrel-filter)}
+#channel-screen .channel-glass{background:none;box-shadow:none;z-index:25;overflow:hidden;border-radius:inherit;pointer-events:none}
+.crt-scanlines {
+  opacity: 0.75;
+}
+
+.crt-phosphor-mask {
+  opacity: 0.6;
+}
+
+.crt-glass-curvature {
+  display: none !important;
+}
+#channel-screen .crt-glass-curvature{border-radius:inherit}
